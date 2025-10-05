@@ -8,6 +8,7 @@ const VoiceChatApp = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [threadId, setThreadId] = useState(null);
   const [audioLevels, setAudioLevels] = useState([0.3, 0.5, 0.7, 0.9, 0.7, 0.5]);
+  const [isFirstRequest, setIsFirstRequest] = useState(true);
   
   const recognitionRef = useRef(null);
   const animationRef = useRef(null);
@@ -167,6 +168,7 @@ const VoiceChatApp = () => {
       console.log('Response:', data);
       
       setThreadId(data.thread_id);
+      setIsFirstRequest(false);
       
       if (data.audio) {
         playAudio(data.audio);
@@ -222,6 +224,16 @@ const VoiceChatApp = () => {
             {status}
           </p>
           {error && <p className="text-sm text-red-500 mt-2">{error}</p>}
+          
+          {/* First time info message */}
+          {isFirstRequest && !isRecording && !isProcessing && !isPlaying && (
+            <div className="mt-6 p-4 bg-blue-900/30 border border-blue-500/30 rounded-lg max-w-sm">
+              <p className="text-sm text-blue-300">
+                ℹ️ First response may take up to 50 seconds as the backend wakes up. 
+                Subsequent responses will be much faster!
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
